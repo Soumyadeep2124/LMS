@@ -144,7 +144,7 @@ export const welcomeEmailTemplate = (name) => baseTemplate(`
         <li>Earn XP points and master achievements</li>
     </ul>
     <div style="text-align: center;">
-        <a href="${process.env.CLIENT_URL || 'http://localhost:5173'}" class="btn">Explore Courses</a>
+        <a href="${process.env.CLIENT_URL || 'http://localhost:5174'}" class="btn">Explore Courses</a>
     </div>
 `);
 
@@ -212,7 +212,7 @@ export const instructorEnrollmentTemplate = (instructorName, courseTitle, studen
         <li><strong>Your Share (70% split):</strong> $${payoutAmount}</li>
     </ul>
     <div style="text-align: center;">
-        <a href="${process.env.CLIENT_URL || 'http://localhost:5173'}/instructor/dashboard" class="btn">Go to Dashboard</a>
+        <a href="${process.env.CLIENT_URL || 'http://localhost:5174'}/instructor/dashboard" class="btn">Go to Dashboard</a>
     </div>
 `);
 

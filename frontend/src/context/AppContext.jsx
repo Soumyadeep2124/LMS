@@ -109,7 +109,11 @@ export const AppProvider = ({ children }) => {
       }
     } catch (e) {
       if (e.response) {
-        const errMsg = e.response.data?.message || "Registration failed.";
+        const validationErrors = e.response.data?.errors;
+        const validationMessage = Array.isArray(validationErrors)
+          ? validationErrors.map(error => error.message).filter(Boolean).join('. ')
+          : '';
+        const errMsg = e.response.data?.message || validationMessage || "Registration failed.";
         showNotification(errMsg, 'danger');
         return false;
       }

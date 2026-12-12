@@ -174,6 +174,7 @@ describe('Auth Flow — sendOtp → register → login → getUser → changePas
             });
             const res = await request(app).post('/user/login').send({ email: 'jane@test.com', password: 'Wrong@123' });
             expect(res.statusCode).toBe(401);
+            expect(User.findOne).toHaveBeenCalledWith({ email: 'jane@test.com' }, '+password');
         });
 
         it('returns 200 and sets cookie for correct password', async () => {
@@ -188,9 +189,22 @@ describe('Auth Flow — sendOtp → register → login → getUser → changePas
             expect(res.body.success).toBe(true);
             expect(res.body.user.fullName).toBe('Bob');
             expect(res.body.user.password).toBeUndefined();
+            expect(User.findOne).toHaveBeenCalledWith({ email: 'bob@test.com' }, '+password');
             const cookies = res.headers['set-cookie'];
             expect(cookies).toBeDefined();
             expect(cookies.some(c => c.startsWith('token='))).toBe(true);
+        });
+
+        it('returns 401 when the user has no stored password hash', async () => {
+            User.findOne.mockResolvedValue({
+                _id: 'u6', fullName: 'No Password', email: 'missing@test.com', role: 'student'
+            });
+            const res = await request(app).post('/user/login').send({
+                email: 'missing@test.com',
+                password: 'AnyPassword@123'
+            });
+            expect(res.statusCode).toBe(401);
+            expect(res.body.message).toMatch(/invalid/i);
         });
 
         it('does not expose password in response', async () => {

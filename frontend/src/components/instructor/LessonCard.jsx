@@ -35,12 +35,12 @@ export const LessonCard = ({ lesson, moduleId }) => {
   };
 
   return (
-    <div className="flex items-center justify-between p-3 border border-slate-100 dark:border-slate-800/60 rounded-lg bg-slate-50/50 dark:bg-slate-900/40 hover:border-orange-200 transition-colors text-left">
+    <div className="flex items-center justify-between p-3 border border-slate-100 dark:border-slate-800/60 rounded-lg bg-slate-50/50 dark:bg-slate-900/40 hover:border-indigo-200 transition-colors text-left">
       <div className="flex items-center gap-3 overflow-hidden">
         {type === "video" ? (
-          <PlayCircle className="w-5 h-5 text-orange-600 shrink-0" />
+          <PlayCircle className="w-5 h-5 text-indigo-500 shrink-0" />
         ) : (
-          <FileText className="w-5 h-5 text-amber-500 shrink-0" />
+          <FileText className="w-5 h-5 text-indigo-500 shrink-0" />
         )}
         <div className="overflow-hidden">
           <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">

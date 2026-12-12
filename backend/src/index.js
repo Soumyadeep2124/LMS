@@ -45,6 +45,7 @@ app.use((req, res, next) => {
 const allowedOrigins = [
     process.env.CLIENT_URL || 'http://localhost:5173',
     'http://localhost:5173',
+    'http://localhost:5174',
     'http://localhost:3000',
 ];
 
@@ -141,9 +142,9 @@ const initializeConnection = async () => {
 
         await createIndexes();
 
-        const port = process.env.PORT || 5000;
+        const port = process.env.PORT || 5001;
         app.listen(port, () => {
-            logger.info(`Server running on port ${port} [${process.env.NODE_ENV || 'development'}]`);
+            logger.info(`Server running on port ${port} [   ${process.env.NODE_ENV || 'development'}]`);
         });
 
     } catch (err) {

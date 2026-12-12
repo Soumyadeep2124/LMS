@@ -7,7 +7,7 @@ export const Breadcrumb = ({ items = [] }) => {
     <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 font-medium">
       <Link
         to="/instructor/dashboard"
-        className="flex items-center gap-1 hover:text-orange-600 transition-colors"
+        className="flex items-center gap-1 hover:text-indigo-600 transition-colors"
       >
         <Home className="w-4 h-4" />
         <span className="hidden sm:inline">Instructor Portal</span>
@@ -19,7 +19,7 @@ export const Breadcrumb = ({ items = [] }) => {
           {item.to ? (
             <Link
               to={item.to}
-              className="hover:text-orange-600 transition-colors"
+              className="hover:text-indigo-600 transition-colors"
             >
               {item.label}
             </Link>

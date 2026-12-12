@@ -17,7 +17,7 @@ export const Input = forwardRef(
           type={type}
           name={name}
           id={name}
-          className={`px-3 py-2 border rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none transition-all focus:border-orange-500 focus:ring-2 focus:ring-orange-100 dark:focus:ring-orange-950/30 ${
+          className={`px-3 py-2 border rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950/30 ${
             error ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-slate-300 dark:border-slate-700"
           } ${className}`}
           {...props}

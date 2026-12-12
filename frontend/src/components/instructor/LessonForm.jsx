@@ -106,7 +106,7 @@ export const LessonForm = ({ moduleId, onClose }) => {
         </label>
         <select
           {...register("type")}
-          className="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:border-orange-500"
+          className="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
         >
           <option value="video">Video Lecture</option>
           <option value="pdf">PDF Resource</option>

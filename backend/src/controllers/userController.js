@@ -191,11 +191,18 @@ export const login = async (req, res) => {
             });
         }
 
-        const user = await User.findOne({ email: finalEmail });
+        const user = await User.findOne({ email: finalEmail }, '+password');
         if (!user) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password"    // Generic message — don't reveal if email exists
+            });
+        }
+
+        if (typeof user.password !== 'string' || !user.password) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid email or password"
             });
         }
 

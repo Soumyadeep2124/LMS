@@ -106,7 +106,7 @@ export const CourseDetailsCard = () => {
                 No Thumbnail Uploaded
               </div>
             )}
-            <div className="absolute top-3 right-3 bg-orange-600 text-white font-extrabold px-3 py-1 rounded-lg shadow-md flex items-center text-sm">
+            <div className="absolute top-3 right-3 bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-lg shadow-md flex items-center text-sm">
               <DollarSign className="w-4 h-4" />
               <span>{course.amount}</span>
             </div>
@@ -125,7 +125,7 @@ export const CourseDetailsCard = () => {
 
             <div className="flex flex-wrap gap-3 items-center mt-4">
               <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 mr-auto">
-                <BookOpen className="w-4 h-4 text-orange-600" />
+                <BookOpen className="w-4 h-4 text-indigo-500" />
                 <span>
                   {course.modules?.length || 0}{" "}
                   {course.modules?.length === 1 ? "Module" : "Modules"}

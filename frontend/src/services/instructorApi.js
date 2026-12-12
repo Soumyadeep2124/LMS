@@ -10,6 +10,9 @@ export const createCourse = async (courseData, onUploadProgress) => {
   }
 
   const response = await API.post("/createCourse", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
     onUploadProgress,
   });
   return response.data;

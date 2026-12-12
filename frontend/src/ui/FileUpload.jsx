@@ -43,7 +43,7 @@ export const FileUpload = ({
       {value ? (
         <div className="flex items-center justify-between p-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50">
           <div className="flex items-center gap-2 overflow-hidden">
-            <File className="w-5 h-5 text-orange-600 shrink-0" />
+            <File className="w-5 h-5 text-indigo-500 shrink-0" />
             <span className="text-sm font-medium text-slate-700 dark:text-slate-200 truncate">
               {value.name || (typeof value === "string" ? value.split("/").pop() : "File selected")}
             </span>
@@ -63,7 +63,7 @@ export const FileUpload = ({
           onDragOver={handleDragOver}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`flex flex-col items-center justify-center border-2 border-dashed rounded-lg p-6 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900/20 dark:hover:bg-slate-900/40 border-slate-300 dark:border-slate-700 hover:border-orange-500 cursor-pointer transition-all ${
+          className={`flex flex-col items-center justify-center border-2 border-dashed rounded-lg p-6 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900/20 dark:hover:bg-slate-900/40 border-slate-300 dark:border-slate-700 hover:border-indigo-500 cursor-pointer transition-all ${
             error ? "border-red-500" : ""
           }`}
         >
@@ -94,7 +94,7 @@ export const FileUpload = ({
           </div>
           <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
             <div
-              className="bg-orange-600 h-full transition-all duration-150"
+              className="bg-indigo-500 h-full transition-all duration-150"
               style={{ width: `${progress}%` }}
             />
           </div>

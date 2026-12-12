@@ -1,6 +1,6 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { AppContext } from '../context/AppContext.jsx';
-import { Mail, Lock, User, ShieldCheck, Key, ArrowLeft, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, User, ShieldCheck, Key, ArrowLeft, AlertCircle, Eye, EyeOff, BookOpen } from 'lucide-react';
 
 export default function AuthPortal({ navigateTo, authMode, setAuthMode, initialSubView, resetToken: urlResetToken }) {
   const { login, sendOtp, register, showNotification, forgotPassword, resetPassword } = useContext(AppContext);
@@ -317,6 +317,9 @@ export default function AuthPortal({ navigateTo, authMode, setAuthMode, initialS
                     style={{ paddingLeft: '40px', paddingRight: '40px' }} 
                     placeholder="••••••••" 
                     required 
+                    minLength={authMode === 'register' ? 8 : undefined}
+                    pattern={authMode === 'register' ? '(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}' : undefined}
+                    title={authMode === 'register' ? 'Use at least 8 characters with uppercase and lowercase letters, a number, and a special character (@$!%*?&).' : undefined}
                     value={formData.password} 
                     onChange={handleInputChange} 
                   />
@@ -327,6 +330,11 @@ export default function AuthPortal({ navigateTo, authMode, setAuthMode, initialS
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </span>
                 </div>
+                {authMode === 'register' && (
+                  <small style={{ color: 'var(--text-muted)' }}>
+                    At least 8 characters, including uppercase and lowercase letters, a number, and a special character (@$!%*?&).
+                  </small>
+                )}
               </div>
 
               {authMode === 'register' && (

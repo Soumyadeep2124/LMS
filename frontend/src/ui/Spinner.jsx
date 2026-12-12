@@ -1,6 +1,6 @@
 import React from "react";
 
-export const Spinner = ({ size = "md", color = "orange", className = "" }) => {
+export const Spinner = ({ size = "md", color = "indigo", className = "" }) => {
   const sizes = {
     sm: "w-4 h-4 border-2",
     md: "w-8 h-8 border-3",
@@ -8,7 +8,7 @@ export const Spinner = ({ size = "md", color = "orange", className = "" }) => {
   };
 
   const colors = {
-    orange: "border-orange-600 border-t-transparent",
+    indigo: "border-indigo-500 border-t-transparent",
     white: "border-white border-t-transparent",
     current: "border-current border-t-transparent",
     slate: "border-slate-500 border-t-transparent",

@@ -56,9 +56,9 @@ export const ModulesSection = () => {
       </div>
 
       {showAddForm && (
-        <div className="p-4 border border-orange-100 dark:border-orange-950/20 bg-orange-50/10 dark:bg-orange-950/5 rounded-xl">
+        <div className="p-4 border border-indigo-100 dark:border-indigo-950/20 bg-indigo-50/10 dark:bg-indigo-950/5 rounded-xl">
           <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3 flex items-center gap-1.5">
-            <FolderPlus className="w-4 h-4 text-orange-600" />
+            <FolderPlus className="w-4 h-4 text-indigo-500" />
             <span>Create New Module Section</span>
           </h3>
           <ModuleForm
